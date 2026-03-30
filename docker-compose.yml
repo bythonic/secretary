@@ -1,0 +1,18 @@
+services:
+  secretary:
+    build: .
+    container_name: secretary
+    restart: always          # PC 재시작 후 Docker Desktop이 켜지면 자동 재실행
+    env_file:
+      - .env
+    volumes:
+      - ./credentials.json:/app/credentials.json:ro   # Google OAuth 앱 자격증명 (읽기 전용)
+      - ./token.json:/app/token.json                   # Google 액세스 토큰 (갱신 가능)
+      - ./data:/app/data                               # Gmail/캘린더 상태 파일 영속화
+    environment:
+      - TZ=Asia/Seoul
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
